@@ -7,21 +7,21 @@ MOVE SCRIPTS TO THIS REPO
 Started lab notebook to track project progress.
 
 ### Moved grmpy wtw scripts
-`FROM: finkelm@youknowwho:/import/monstrum2/Users/finkelm/ITC/dan/wtw
-TO:`
+`FROM: finkelm@youknowwho:/import/monstrum2/Users/finkelm/ITC/dan/wtw`
+`TO:`
 
 ### Moved neuroec scripts
-`FROM: /import/monstrum/Users/finkelm/ITC/mack
+`FROM: /import/monstrum/Users/finkelm/ITC/mack`
 
-TO:`
+`TO:`
 
 ### Locating grmpy data
-`ITC: /data/joy/BBL/studies/grmpy/neuroec/*/*/*ITCv*.txt
+`ITC: /data/joy/BBL/studies/grmpy/neuroec/*/*/*ITCv*.txt`
 
-Loss: /data/joy/BBL/studies/grmpy/neuroec/*/*/*LossAversionV*.txt
+`Loss: /data/joy/BBL/studies/grmpy/neuroec/*/*/*LossAversionV*.txt`
 
-Risk: /data/joy/BBL/studies/grmpy/neuroec/*/*/*RiskAversionV*.txt
+`Risk: /data/joy/BBL/studies/grmpy/neuroec/*/*/*RiskAversionV*.txt`
 
-WTW: /data/joy/BBL/studies/grmpy/neuroec/*/*/*qtask.mat`
+`WTW: /data/joy/BBL/studies/grmpy/neuroec/*/*/*qtask.mat`
 
 ### Heavily edited scripts from summer for processing
