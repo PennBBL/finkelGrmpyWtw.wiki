@@ -7,9 +7,8 @@ MOVE SCRIPTS TO THIS REPO
 Started lab notebook to track project progress.
 
 ### Moved grmpy wtw scripts
-`FROM: finkelm@youknowwho:/import/monstrum2/Users/finkelm/ITC/dan/wtw
-
-TO:`
+```FROM: finkelm@youknowwho:/import/monstrum2/Users/finkelm/ITC/dan/wtw
+TO:```
 
 ### Moved neuroec scripts
 `FROM: /import/monstrum/Users/finkelm/ITC/mack
