@@ -1,13 +1,14 @@
 # 11/6/17
 
-MOVE SCRIPTS TO THIS REPO
+Moved scripts to this repo.
 
 # Up to and including 11/5/17
 
-Started lab notebook to track project progress.
+First log of lab notebook to track project progress.
 
 ### Moved grmpy wtw scripts
 `FROM: finkelm@youknowwho:/import/monstrum2/Users/finkelm/ITC/dan/wtw`
+
 `TO:`
 
 ### Moved neuroec scripts
