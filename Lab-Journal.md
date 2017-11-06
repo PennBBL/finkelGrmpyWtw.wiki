@@ -9,10 +9,10 @@ First log of lab notebook to track project progress.
 ### Moved grmpy wtw scripts
 `FROM: finkelm@youknowwho:/import/monstrum2/Users/finkelm/ITC/dan/wtw`
 
-`TO:`
+`TO: /data/joy/BBL/projects/finkelGrmpyWtw/finkelGrmpyWtwScripts/wtwScripts`
 
 ### Moved neuroec scripts
-`FROM: /import/monstrum/Users/finkelm/ITC/mack`
+`FROM: finkelm@youknowwho:/import/monstrum/Users/finkelm/ITC/mack`
 
 `TO:`
 
