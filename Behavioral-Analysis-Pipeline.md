@@ -93,8 +93,6 @@ anGrp_nodra.m processing raw willingness to wait data.
 
 ## Output
 
-The above files refer to spreadsheets that contain processed data across all subjects. YYYYMMDD refers to the date on which the pipeline was run.
-
 * Found in: /data/jux/BBL/projects/finkelGrmpyWtw/finkelGrmpyWtwScripts/wtwScripts/txt_output/qtask_nodra/
   * A pair of .mat and .txt files for each variable containing that variable's values for every subject.
 * Found in: /data/jux/BBL/projects/finkelGrmpyWtw/processedData/
