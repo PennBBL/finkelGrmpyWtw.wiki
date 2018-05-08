@@ -1,68 +1,122 @@
 # Motivation:
 
-TKTKTK
+This pipeline allows all GRMPY behavioral data from ITC, Risk Aversion, Loss Aversion, and Willingness to Wait tasks to be processed in a streamlined manner.
 
-### Scripts Overview TODO
+# ITC, Loss, Risk Task Processing
 
-* wrapper script step 1: /script location/   
-  calls: 
-  * /script call/
+## Scripts Overview
 
-# Output TODO:
+NeuroEcPipeline.m processes ITC, RISK, and LOSS behavioral task data.
 
- * description
-    * /output/[bblid]_[datexscanid]
+*  /data/jux/BBL/projects/finkelGrmpyWtw/finkelGrmpyWtwScripts/neuroecScripts/NeuroEcPipeline.m
+   * requires (in /data/jux/BBL/projects/finkelGrmpyWtw/finkelGrmpyWtwScripts/neuroecScripts/):
+      * choiceCSVwrite.m
+      * getEprimeDate.m
+      * ITCanalysis.m
+      * itemOrderRisk.mat
+      * NeuroEcfilenames.txt
+      * getIDs.m
+      * KableLab_RISK_EU.m
+      * eprimetxttomatlab.m 
+      * getStructVars.m
+      * ITCDataImporter.m
+      * logisticGLMFitAug16.m
+      * RiskDataImporter.m
+      * getcsvdata.m
+      * ITCScreenAnalysis.m
+      * strsplit.m
+      * getcsvheader.m
+      * importedNeuroecData.mat
+      * itemOrderITC.mat
+      * LossAnalysis.m
 
----
+## Output
 
-from old wiki to edit
+* Found in: /data/jux/BBL/projects/finkelGrmpyWtw/processedData/
+  * ITCFinkelYYYYMMDD.csv
+  * RISKFinkelYYYYMMDD.csv
+  * LOSSFinkelYYYYMMDD.csv
 
-NeuroEcPipeline.m is a pipeline for processing EPRIME .txt files as well as .csv files that contain raw ITC, RISK, and LOSS choice data. This function saves two types of outputs: individual .csv files that contain choice data for each subject, and master .csv files for each type of task that contain data analysis for all subjects. The master files, namely 'ITCData.csv', 'RISKData.csv', and 'LOSSData.csv', are deposited in a user-specified directory.
+The above files refer to spreadsheets that contain processed data across all subjects. YYYYMMDD refers to the date on which the pipeline was run.
 
-This function takes one argument, dir, which is the name of the directory to be used to deposit the processed files.
+* Found in: /data/jux/BBL/projects/finkelGrmpyWtw/processedData/itc
+  * ITC_processed_BBLID_SCANID_YYYYMMDD.csv
+* Found in: /data/jux/BBL/projects/finkelGrmpyWtw/processedData/risk
+  * RISK_processed_BBLID_SCANID_YYYYMMDD.csv
+* Found in: /data/jux/BBL/projects/finkelGrmpyWtw/processedData/loss
+  * LOSS_processed_BBLID_SCANID_YYYYMMDD.csv
 
-The output files 'ITCData.csv', 'RISKData.csv', and 'LOSSData.csv' list 4 different sources of data using the following "version" key:
-1. Out of scanner day2 FNDM
-2. In scanner FNDM2 (NODRA)
-3. GRMPY
-4. NEFF
-5. PNC
+The above files refer to spreadsheets that contain individual subjects' choice data for each trial of each task. YYYYMMDD refers to the date of scan.
 
-NeuroEcfilenames.txt is a lists of files that contain data that will be processed in this pipeline. There is code that is commented out in the function that is be used to search for DAY2, FNDM, and GRMPY subject data on monstrum and create the file NeuroEcfilenames.txt, which would then be loaded and processed by the pipeline. In addition, .csv files containing unprocessed choice data for NEFF and PNC subjects are pulled from /import/monstrum2/Users/finkelm/ITC/mack/NeuroEcRawCsvs/ and their paths are added to NeuroEcfilenames.txt.
+## Instructions
 
-While the pipeline is running, the percentage of total subjects that have been processed so far is listed and updated on the command line.
+NeuroEcPipeline.m is a matlab function that must be called using `NeuroEcPipeline(today)` verbatim within matlab. `today` is a necessary input so that the output .csv files contain the date at which the data was processed. This script was most recently run on 20180508 on MATLAB R2017a.
 
-The pipeline generates takes EPRIME .txt files and generates .csv files containing choice data that are then saved in individual subjects' folders. The .csvs of choice data from individual NEFF subjects are saved in their respective folders on monstrum, and as there are no PNC subject data folders, the choice data from those subjects are saved in "*specifiedOutputDirectory*/subjects/".
+## Steps
 
-Function directory:
-* /import/monstrum/Users/finkelm/ITC/mack/
+1. Create list of EPRIME text files to be processed. Note: the pipeline can also process DAY2, FNDM2 EPRIME text files, as well as NEFF and PNC csv files, as long as their filenames include the study name (DAY2/FNDM2/etc) and, for EPRIME text files, the task name (ITC/Loss/Risk).
 
-Example usage:
-* NeuroEcPipeline(dir)
 
-Input:
-* outputdir (name of directory in which data will be deposited)
+`!ls -d /data/jux/BBL/studies/grmpy/rawNeuroec/*/*/*ITC*.txt > NeuroEcfilenames.txt`
 
-Loads:
-* NeuroEcfilenames.txt (list of file names, can be created by function also)
+`!ls -d /data/jux/BBL/studies/grmpy/rawNeuroec/*/*/*Loss*.txt >> NeuroEcfilenames.txt`
 
-Calls:
-* eprimetxttomatlab.m (converts emprime .txt file to cell array containing variables)
-* getIDs.m (gets scanid and bblid from eprime file)
-* getEprimeDate (gets date of scan from eprime file)
-* getcsvdata.m (retrieves numerical data 
-* getcsvheader.m (retrieves variable names of a .csv file)
-* getEprimeDate.m (retrieves date from eprime .txt file)
-* ITCanalysis.m (processes ITC data)
-* KableLab_RISK_EU (processes RISK data)
-* LossAnalysis (processes LOSS data)
-* logisticGLMFitAug16.m (processes all data)
-* getStructVars.m (recursively retrieves variables contained within structures)
-* strsplit.m (splits a string along a delimiter)
+`!ls -d /data/jux/BBL/studies/grmpy/rawNeuroec/*/*/*Risk*.txt >> NeuroEcfilenames.txt`
 
-Outputs:
-* Subject choice data in individual subject's folder (.csv)
-* * .csv location for versions 1 and 2: same directory as eprime file
-* * location for version NEFF data: /import/monstrum/neff/subjects/bblid_scanid/behavioral/
-* * location for PNC data = (dir)/subjects/bblid_scanid/behavioral/
-* All imported and processed data (.csv in directory dir)
+2. Process text files based on task and study.
+3. Save individual choice data.
+4. Save combined subject data.
+
+# Willingness to Wait Processing
+
+anGrp_nodra.m processing raw willingness to wait data.
+
+*  /data/jux/BBL/projects/finkelGrmpyWtw/finkelGrmpyWtwScripts/wtwScripts/anGrp_nodra.m
+   * requires (in /data/jux/BBL/projects/finkelGrmpyWtw/finkelGrmpyWtwScripts/wtwScripts/):
+      * txtOutputProcesser.R
+   * requires (in /data/jux/BBL/projects/finkelGrmpyWtw/finkelGrmpyWtwScripts/wtwScripts/subFx_analysis/):
+      * ciplot.m
+      * plotByGrp.m
+      * qtask_kmSurvival.m
+      * runningWtw.m
+      * runStatTests.m
+      * ssPlot.m
+      * createIndivPlots.m
+      * plotGroupSC.m
+      * qtask_plotKm.m
+      * runningWtw_plot.m
+      * smartJitter.m
+      * txtOutput.m
+   * requires (in /data/jux/BBL/projects/finkelGrmpyWtw/finkelGrmpyWtwScripts/wtwScripts/subFx_load/):
+      * loadData_nodra.m
+
+
+## Output
+
+* Found in: /data/jux/BBL/projects/finkelGrmpyWtw/processedData/
+  * ITCFinkelYYYYMMDD.csv
+  * RISKFinkelYYYYMMDD.csv
+  * LOSSFinkelYYYYMMDD.csv
+
+The above files refer to spreadsheets that contain processed data across all subjects. YYYYMMDD refers to the date on which the pipeline was run.
+
+* Found in: /data/jux/BBL/projects/finkelGrmpyWtw/finkelGrmpyWtwScripts/wtwScripts/txt_output/qtask_nodra/
+  * A pair of .mat and .txt files for each variable containing that variable's values for every subject.
+* Found in: /data/jux/BBL/projects/finkelGrmpyWtw/processedData/
+  * WTWFinkelYYYYMMDD.csv
+
+WTWFinkelYYYYMMDD.csv contains the combination of all processed variables.
+
+## Instructions
+
+anGrp_nodra.m is a matlab function that must be called using `anGrp_nodra` verbatim within matlab. This script was most recently run on 20180508 on MATLAB R2017a.
+
+## Steps
+
+1. Create list of text files to be processed (this is done in /data/jux/BBL/projects/finkelGrmpyWtw/finkelGrmpyWtwScripts/wtwScripts/subFx_load/loadData_nodra.m).
+
+`!ls /data/jux/BBL/studies/grmpy/rawNeuroec/*/*/*qtask.mat > wtwFilenames.txt`
+
+2. Process text files.
+3. Save text output.
+4. Process text output, save combined result.
